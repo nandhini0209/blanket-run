@@ -1,0 +1,46 @@
+{
+  "name": "blanket-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "APP_DEMO_MODE=true tsx watch --clear-screen=false --exclude 'node_modules/**' --exclude 'node_modules/.vite-temp/**' --exclude '.vite/**' --exclude '.vite-temp/**' --exclude 'dist/**' --exclude 'build/**' --exclude 'coverage/**' --exclude 'tmp/**' --exclude 'src/**' --exclude 'public/**' --exclude 'vite.config.ts' --exclude 'index.html' server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm typecheck && vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outdir=dist/server",
+    "start": "APP_DEMO_MODE=false NODE_ENV=production node dist/server/index.js",
+    "db:migrate": "tsx server/migrate.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "export:source": "bash scripts/export-source.sh"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.4.0",
+    "better-auth": "^1.4.0",
+    "drizzle-orm": "^0.44.7",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "mysql2": "^3.14.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.6.2",
+    "recharts": "^2.15.3",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/leaflet": "^1.9.18",
+    "@types/node": "^22.16.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.6.0",
+    "esbuild": "^0.25.6",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}

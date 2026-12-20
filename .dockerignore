@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.manus-webdev
+.env
+.env.*
+blanket-run-source-*.zip
+npm-debug.log*
+pnpm-debug.log*
